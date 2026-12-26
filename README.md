@@ -10,3 +10,10 @@ aplikasi ini menyediakan fitur untuk:
 6. mengahpus foto
 
 Aplikasi ini dikembangkan menggunakan Flutter dengan dukungan Supabase untuk penyimpanna online dan SQLite untuk penyimpanan lokal.
+
+##Anggota Kelompok##
+|No.| Nama Anggota | Peran |
+|---|--------------|------------|
+| 1.| MOH ADE RIZQI | Repo & Integrasi |
+| 2.| VERA DWI PUTRIANI | Data & Halaman Galeri |
+| 3.| WANDA RISKIANI NANDU | Form & Dokumentasi |
