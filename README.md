@@ -1,17 +1,12 @@
-# galeri_kelompok4
+GALERI FOTO
 
-A new Flutter project.
+Galeri foto merupakan aplikasi berbasis Flutter yang digunakan untuk mengelola koleksi foto secara digital.
+aplikasi ini menyediakan fitur untuk:
+1. menampilkan daftar foto
+2. mencari foto berdasarkan judul
+3. melihat detail foto
+4. menambahkan foto baru
+5. mengedit informasi toko
+6. mengahpus foto
 
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Aplikasi ini dikembangkan menggunakan Flutter dengan dukungan Supabase untuk penyimpanna online dan SQLite untuk penyimpanan lokal.
