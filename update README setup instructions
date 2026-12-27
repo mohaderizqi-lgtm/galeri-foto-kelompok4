@@ -1,0 +1,42 @@
+# Galeri Foto
+
+Galeri Foto merupakan aplikasi berbasis Flutter untuk mengelola koleksi foto secara digital.
+
+## Fitur Aplikasi
+1. Menampilkan daftar foto.
+2. Mencari foto berdasarkan judul.
+3. Melihat detail foto.
+4. Menambahkan foto baru.
+5. Mengedit informasi foto.
+6. Menghapus foto.
+
+## Teknologi
+- Flutter untuk pengembangan aplikasi.
+- Supabase untuk database dan penyimpanan foto online.
+- SQLite untuk penyimpanan data lokal.
+
+## Cara Setup Supabase
+1. Buat project baru di Supabase.
+2. Buka menu **SQL Editor**.
+3. Jalankan seluruh perintah SQL dari file `supabase/setup.sql`.
+4. Pastikan tabel `photos` dan bucket penyimpanan `photos` sudah tersedia.
+
+## Konfigurasi Aplikasi
+1. Salin file `env.example.json` menjadi file baru bernama `env.json`.
+2. Isi `SUPABASE_URL` dengan Project URL dari Supabase.
+3. Isi `SUPABASE_ANON_KEY` dengan Publishable Key dari Supabase.
+4. Jangan mengunggah `env.json` ke GitHub karena berisi konfigurasi project.
+
+## Cara Menjalankan Aplikasi
+
+Jalankan perintah berikut di terminal:
+
+```bash
+flutter pub get
+flutter run --dart-define-from-file=env.json
+
+## ANGGOTA KELOMPOK##
+|NO| NAMA ANGGOTA | PERAN |
+|1.| MOH ADE RIZQI| Repo & Integritasi
+|2.| VERA DWI PUTRIANI| Data & Halaman Galeri 
+|3.| WANDA RISKIANI NANDU| Form & Dokumentasi
