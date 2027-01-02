@@ -1,13 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app_info.dart';
+import 'pages/home_page.dart';
 
-void main() {
+// Nilai dibaca dari env.json saat menjalankan:
+// flutter run -d chrome --dart-define-from-file=env.json
+const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+const String supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const GaleriFotoApp());
+
+  if (supabaseUrl.isEmpty || supabaseAnonKey.isEmpty) {
+    runApp(
+      const PesanApp(
+        'SUPABASE_URL atau SUPABASE_ANON_KEY belum diisi.\n'
+            'Jalankan dengan: flutter run -d chrome --dart-define-from-file=env.json',
+      ),
+    );
+    return;
+  }
+
+  await Supabase.initialize(
+    url: supabaseUrl,
+    publishableKey: supabaseAnonKey,
+  );
+
+  runApp(const GaleriApp());
 }
 
-class GaleriFotoApp extends StatelessWidget {
-  const GaleriFotoApp({super.key});
+class GaleriApp extends StatelessWidget {
+  const GaleriApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -15,28 +38,28 @@ class GaleriFotoApp extends StatelessWidget {
       title: appTitle,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        colorSchemeSeed: Colors.indigo,
         useMaterial3: true,
       ),
-      home: const HomePlaceholderPage(),
+      home: const HomePage(),
     );
   }
 }
 
-class HomePlaceholderPage extends StatelessWidget {
-  const HomePlaceholderPage({super.key});
+class PesanApp extends StatelessWidget {
+  final String pesan;
+  const PesanApp(this.pesan, {super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text(appTitle),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-      ),
-      body: const Center(
-        child: Text(
-          'Halaman Galeri Foto\n(Siap diintegrasikan di Minggu 2)',
-          textAlign: TextAlign.center,
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(pesan, textAlign: TextAlign.center),
+          ),
         ),
       ),
     );
