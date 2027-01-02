@@ -23,8 +23,9 @@ Future<void> main() async {
 
   await Supabase.initialize(
     url: supabaseUrl,
-    anonKey: publishableKey, // <-- ganti kata anonKey ini menjadi publishableKey
+    publishableKey: supabaseAnonKey,
   );
+
   runApp(const GaleriApp());
 }
 
